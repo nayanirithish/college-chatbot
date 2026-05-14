@@ -1,0 +1,36 @@
+{
+  "admissions": {
+    "keywords": ["admission", "apply", "join"],
+    "response": "Admissions are open. Visit the official page for full details:",
+    "link": "https://www.vaagdevi.edu.in/admissions/"
+  },
+
+  "academic_calendar": {
+    "keywords": ["calendar", "academic calendar"],
+    "response": "You can view the academic calendar here:",
+    "link": "https://www.vaagdevi.edu.in/academics/academic-calendar/"
+  },
+
+  "exam": {
+    "keywords": ["exam", "schedule", "test"],
+    "response": "Check latest exam notifications here:",
+    "link": "https://www.vaagdevi.edu.in/examinations/"
+  },
+
+  "holidays": {
+    "keywords": ["holiday", "leave"],
+    "response": "View holiday list here:",
+    "link": "https://www.vaagdevi.edu.in/holidays-list/"
+  },
+
+  "placements": {
+    "keywords": ["placement", "jobs"],
+    "response": "Placement details are available here:",
+    "link": "https://www.vaagdevi.edu.in/placement-details/"
+  },
+
+  "lor": {
+    "keywords": ["lor", "recommendation"],
+    "response": "You can request LOR from your department faculty or TPO office."
+  }
+}

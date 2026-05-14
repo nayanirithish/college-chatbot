@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+/>
+
+<title>Vaagdevi College Assistant</title>
+
+<link
+  rel="preconnect"
+  href="https://fonts.googleapis.com"
+/>
+
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+/>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+
+  font-family:'Poppins',sans-serif;
+
+  background:
+  linear-gradient(
+    135deg,
+    #eef2ff,
+    #f8fafc
+  );
+
+  overflow:hidden;
+}
+
+/* FLOAT BUTTON */
+
+#toggle{
+
+  position:fixed;
+
+  bottom:24px;
+  right:24px;
+
+  width:74px;
+  height:74px;
+
+  border-radius:50%;
+
+  background:
+  linear-gradient(
+    135deg,
+    #991b1b,
+    #dc2626
+  );
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:pointer;
+
+  box-shadow:
+  0 14px 30px rgba(220,38,38,0.35);
+
+  transition:0.3s ease;
+
+  z-index:9999;
+}
+
+#toggle img{
+
+  width:48px;
+  height:48px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  background:white;
+
+  padding:3px;
+}
+
+#toggle:hover{
+
+  transform:
+  translateY(-5px)
+  scale(1.08);
+}
+
+/* CHATBOX */
+
+#chatbox{
+
+  position:fixed;
+
+  bottom:110px;
+  right:24px;
+
+  width:410px;
+  height:700px;
+
+  background:
+  rgba(255,255,255,0.82);
+
+  backdrop-filter:blur(20px);
+
+  border-radius:32px;
+
+  overflow:hidden;
+
+  display:none;
+
+  flex-direction:column;
+
+  box-shadow:
+  0 30px 70px rgba(0,0,0,0.18);
+
+  border:
+  1px solid rgba(255,255,255,0.5);
+
+  z-index:9999;
+}
+
+/* HEADER */
+
+#header{
+
+  background:
+  linear-gradient(
+    135deg,
+    #991b1b,
+    #dc2626
+  );
+
+  color:white;
+
+  padding:18px 20px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+#header-left{
+
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+#logo{
+
+  width:58px;
+  height:58px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  background:white;
+
+  padding:3px;
+
+  border:2px solid white;
+}
+
+#title h2{
+
+  font-size:20px;
+  font-weight:600;
+
+  line-height:1.2;
+}
+
+#status{
+
+  font-size:12px;
+
+  opacity:0.95;
+
+  margin-top:4px;
+}
+
+#close-btn{
+
+  font-size:28px;
+
+  cursor:pointer;
+
+  transition:0.2s;
+}
+
+#close-btn:hover{
+
+  transform:scale(1.12);
+}
+
+/* QUICK BUTTONS */
+
+#quick-actions{
+
+  display:flex;
+
+  gap:10px;
+
+  overflow-x:auto;
+
+  padding:14px;
+
+  background:#ffffffd8;
+
+  border-bottom:
+  1px solid rgba(0,0,0,0.05);
+}
+
+#quick-actions::-webkit-scrollbar{
+
+  display:none;
+}
+
+.quick-btn{
+
+  border:none;
+
+  padding:10px 16px;
+
+  border-radius:999px;
+
+  background:white;
+
+  color:#991b1b;
+
+  font-size:12px;
+
+  font-weight:500;
+
+  cursor:pointer;
+
+  white-space:nowrap;
+
+  border:
+  1px solid rgba(153,27,27,0.15);
+
+  transition:0.3s;
+}
+
+.quick-btn:hover{
+
+  background:#dc2626;
+
+  color:white;
+
+  transform:translateY(-2px);
+}
+
+/* MESSAGES */
+
+#messages{
+
+  flex:1;
+
+  overflow-y:auto;
+
+  padding:20px;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #fff5f5,
+    #ffffff
+  );
+}
+
+#messages::-webkit-scrollbar{
+
+  width:5px;
+}
+
+#messages::-webkit-scrollbar-thumb{
+
+  background:#fecaca;
+
+  border-radius:10px;
+}
+
+.message{
+
+  max-width:86%;
+
+  padding:15px 18px;
+
+  border-radius:22px;
+
+  margin-bottom:16px;
+
+  line-height:1.8;
+
+  font-size:14px;
+
+  animation:fadeIn 0.3s ease;
+
+  word-wrap:break-word;
+}
+
+.user{
+
+  margin-left:auto;
+
+  background:
+  linear-gradient(
+    135deg,
+    #dc2626,
+    #991b1b
+  );
+
+  color:white;
+
+  border-bottom-right-radius:6px;
+}
+
+.bot{
+
+  background:white;
+
+  color:#111827;
+
+  border-bottom-left-radius:6px;
+
+  box-shadow:
+  0 6px 18px rgba(0,0,0,0.05);
+}
+
+@keyframes fadeIn{
+
+  from{
+
+    opacity:0;
+    transform:translateY(10px);
+  }
+
+  to{
+
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* LINKS */
+
+.bot a{
+
+  color:#dc2626;
+
+  text-decoration:none;
+
+  font-weight:600;
+}
+
+/* OPTION BUTTONS */
+
+.option-btn{
+
+  margin-top:12px;
+  margin-right:8px;
+
+  padding:10px 16px;
+
+  border:none;
+
+  border-radius:999px;
+
+  background:#fee2e2;
+
+  color:#991b1b;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+  font-size:13px;
+
+  font-weight:500;
+}
+
+.option-btn:hover{
+
+  background:#dc2626;
+
+  color:white;
+}
+
+/* CALENDAR CARDS */
+
+.calendar-card{
+
+  display:block;
+
+  margin-top:12px;
+
+  background:white;
+
+  padding:14px;
+
+  border-radius:18px;
+
+  text-decoration:none;
+
+  color:#111827 !important;
+
+  border:
+  1px solid #fecaca;
+
+  transition:0.3s;
+}
+
+.calendar-card:hover{
+
+  transform:translateY(-2px);
+
+  border-color:#dc2626;
+}
+
+/* INPUT AREA */
+
+#input-area{
+
+  display:flex;
+
+  align-items:center;
+
+  padding:14px;
+
+  background:white;
+
+  border-top:
+  1px solid rgba(0,0,0,0.06);
+}
+
+#msg{
+
+  flex:1;
+
+  border:none;
+  outline:none;
+
+  background:#f3f4f6;
+
+  padding:15px 18px;
+
+  border-radius:999px;
+
+  font-size:14px;
+
+  font-family:'Poppins',sans-serif;
+}
+
+/* MIC BUTTON */
+
+#mic-btn{
+
+  margin-left:10px;
+
+  width:52px;
+  height:52px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:
+  linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
+
+  color:white;
+
+  font-size:20px;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+#mic-btn:hover{
+
+  transform:scale(1.05);
+}
+
+/* MIC LISTENING */
+
+#mic-btn.listening{
+
+  animation:pulse 1s infinite;
+
+  background:
+  linear-gradient(
+    135deg,
+    #dc2626,
+    #991b1b
+  );
+}
+
+@keyframes pulse{
+
+  0%{
+
+    transform:scale(1);
+
+    box-shadow:
+    0 0 0 0 rgba(220,38,38,0.6);
+  }
+
+  70%{
+
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 0 18px rgba(220,38,38,0);
+  }
+
+  100%{
+
+    transform:scale(1);
+
+    box-shadow:
+    0 0 0 0 rgba(220,38,38,0);
+  }
+}
+
+/* SEND BUTTON */
+
+#send-btn{
+
+  margin-left:10px;
+
+  width:54px;
+  height:54px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:
+  linear-gradient(
+    135deg,
+    #dc2626,
+    #991b1b
+  );
+
+  color:white;
+
+  font-size:18px;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+#send-btn:hover{
+
+  transform:scale(1.06);
+}
+
+/* TYPING */
+
+.typing{
+
+  display:flex;
+  gap:5px;
+}
+
+.typing span{
+
+  width:8px;
+  height:8px;
+
+  border-radius:50%;
+
+  background:#dc2626;
+
+  animation:bounce 1s infinite;
+}
+
+.typing span:nth-child(2){
+
+  animation-delay:0.2s;
+}
+
+.typing span:nth-child(3){
+
+  animation-delay:0.4s;
+}
+
+@keyframes bounce{
+
+  0%,80%,100%{
+
+    transform:scale(0.8);
+  }
+
+  40%{
+
+    transform:scale(1.2);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+
+  #chatbox{
+
+    width:100%;
+    height:100%;
+
+    right:0;
+    bottom:0;
+
+    border-radius:0;
+  }
+
+  #toggle{
+
+    bottom:18px;
+    right:18px;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- FLOAT BUTTON -->
+
+<div
+  id="toggle"
+  onclick="toggleChat()"
+>
+
+<img
+  src="/static/images/logo.jpeg"
+  alt="logo"
+/>
+
+</div>
+
+<!-- CHATBOX -->
+
+<div id="chatbox">
+
+<!-- HEADER -->
+
+<div id="header">
+
+<div id="header-left">
+
+<img
+  id="logo"
+  src="/static/images/logo.jpeg"
+  alt="logo"
+/>
+
+<div id="title">
+
+<h2>
+Vaagdevi Assistant
+</h2>
+
+<div id="status">
+🟢 Online • Student Support
+</div>
+
+</div>
+
+</div>
+
+<div
+  id="close-btn"
+  onclick="toggleChat()"
+>
+✕
+</div>
+
+</div>
+
+<!-- QUICK BUTTONS -->
+
+<div id="quick-actions">
+
+<button
+  class="quick-btn"
+  onclick="selectOption('admissions')"
+>
+🎓 Admissions
+</button>
+
+<button
+  class="quick-btn"
+  onclick="selectOption('syllabus')"
+>
+📘 Syllabus
+</button>
+
+<button
+  class="quick-btn"
+  onclick="selectOption('academic calendar')"
+>
+📅 Calendar
+</button>
+
+<button
+  class="quick-btn"
+  onclick="selectOption('exam notifications')"
+>
+📝 Exams
+</button>
+
+<button
+  class="quick-btn"
+  onclick="selectOption('placements')"
+>
+💼 Placements
+</button>
+
+<button
+  class="quick-btn"
+  onclick="selectOption('facilities')"
+>
+🏫 Facilities
+</button>
+
+<button
+  class="quick-btn"
+  onclick="selectOption('contact')"
+>
+📞 Contact
+</button>
+
+</div>
+
+<!-- MESSAGES -->
+
+<div id="messages">
+
+<div class="message bot">
+
+👋 Welcome to Vaagdevi College Assistant.
+
+<br><br>
+
+I can help you with:
+
+<br><br>
+
+📘 Syllabus
+
+<br>📅 Academic Calendar
+
+<br>📝 Exam Notifications
+
+<br>🎓 Admissions
+
+<br>💼 Placements
+
+<br>🏫 Facilities
+
+<br>📞 Contact Support
+
+<br><br>
+
+✨ Ask anything related to Vaagdevi College.
+
+</div>
+
+</div>
+
+<!-- INPUT -->
+
+<div id="input-area">
+
+<input
+  type="text"
+  id="msg"
+  placeholder="Ask your question..."
+/>
+
+<button id="mic-btn">
+🎤
+</button>
+
+<button
+  id="send-btn"
+  onclick="sendMessage()"
+>
+➤
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let voiceMode = false;
+
+function toggleChat(){
+
+let box =
+document.getElementById(
+"chatbox"
+);
+
+if(
+box.style.display
+===
+"flex"
+){
+
+box.style.display =
+"none";
+
+}else{
+
+box.style.display =
+"flex";
+}
+}
+
+function selectOption(option){
+
+document.getElementById(
+"msg"
+).value = option;
+
+sendMessage();
+}
+
+async function sendMessage(){
+
+let input =
+document.getElementById(
+"msg"
+);
+
+let message =
+input.value.trim();
+
+if(!message) return;
+
+let messages =
+document.getElementById(
+"messages"
+);
+
+messages.innerHTML += `
+
+<div class="message user">
+${message}
+</div>
+
+`;
+
+input.value = "";
+
+messages.scrollTop =
+messages.scrollHeight;
+
+messages.innerHTML += `
+
+<div
+class="message bot"
+id="typing"
+>
+
+<div class="typing">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+</div>
+
+`;
+
+messages.scrollTop =
+messages.scrollHeight;
+
+try{
+
+const response =
+await fetch(
+
+"/api/chat/",
+
+{
+method:"POST",
+
+headers:{
+"Content-Type":
+"application/json"
+},
+
+body:JSON.stringify({
+
+message:message
+})
+}
+);
+
+const data =
+await response.json();
+
+document.getElementById(
+"typing"
+).remove();
+
+const formattedReply =
+data.reply.replace(
+
+/(https?:\/\/[^\s]+)/g,
+
+'<a href="$1" target="_blank">🔗 Open Link</a>'
+);
+
+let optionsHTML = "";
+
+if(data.options){
+
+optionsHTML += `<div style="margin-top:10px;">`;
+
+data.options.forEach(option=>{
+
+optionsHTML += `
+
+<button
+class="option-btn"
+onclick="selectOption('${option}')"
+>
+
+${option}
+
+</button>
+
+`;
+});
+
+optionsHTML += `</div>`;
+}
+
+if(data.calendar_options){
+
+optionsHTML += `<div>`;
+
+data.calendar_options.forEach(item=>{
+
+optionsHTML += `
+
+<a
+href="${item.link}"
+target="_blank"
+class="calendar-card"
+>
+
+📄 ${item.title}
+
+</a>
+
+`;
+});
+
+optionsHTML += `</div>`;
+}
+
+messages.innerHTML += `
+
+<div class="message bot">
+
+${formattedReply}
+
+${optionsHTML}
+
+</div>
+
+`;
+
+if(voiceMode){
+
+const speech =
+new SpeechSynthesisUtterance(
+data.reply
+);
+
+speech.lang = "en-IN";
+
+speech.rate = 1;
+
+window.speechSynthesis.speak(
+speech
+);
+
+voiceMode = false;
+}
+
+messages.scrollTop =
+messages.scrollHeight;
+
+}catch(error){
+
+document.getElementById(
+"typing"
+).remove();
+
+messages.innerHTML += `
+
+<div class="message bot">
+
+⚠️ Unable to connect to server.
+
+</div>
+
+`;
+}
+}
+
+document.getElementById(
+"msg"
+).addEventListener(
+
+"keypress",
+
+function(event){
+
+if(event.key==="Enter"){
+
+sendMessage();
+}
+}
+);
+
+/* VOICE ASSISTANT */
+
+const micBtn =
+document.getElementById(
+"mic-btn"
+);
+
+const SpeechRecognition =
+window.SpeechRecognition
+||
+window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+
+const recognition =
+new SpeechRecognition();
+
+recognition.lang = "en-IN";
+
+recognition.continuous = false;
+
+recognition.interimResults = false;
+
+micBtn.addEventListener(
+
+"click",
+
+function(){
+
+voiceMode = true;
+
+recognition.start();
+
+micBtn.innerHTML = "🎙️";
+
+micBtn.classList.add(
+"listening"
+);
+}
+);
+
+recognition.onresult =
+function(event){
+
+const transcript =
+event.results[0][0].transcript;
+
+document.getElementById(
+"msg"
+).value = transcript;
+
+sendMessage();
+};
+
+recognition.onend =
+function(){
+
+micBtn.innerHTML = "🎤";
+
+micBtn.classList.remove(
+"listening"
+);
+};
+
+}else{
+
+micBtn.style.display = "none";
+}
+
+//* -------------------------------- */
+/* WAKE WORD SYSTEM */
+/* -------------------------------- */
+
+const WakeRecognition =
+window.SpeechRecognition
+||
+window.webkitSpeechRecognition;
+
+if(WakeRecognition){
+
+const wakeRecognition =
+new WakeRecognition();
+
+wakeRecognition.continuous = true;
+
+wakeRecognition.interimResults = false;
+
+wakeRecognition.lang = "en-IN";
+
+/* START AFTER USER INTERACTION */
+
+document.body.addEventListener(
+
+"click",
+
+function startWakeWord(){
+
+wakeRecognition.start();
+
+console.log(
+"Wake word listening started..."
+);
+
+document.body.removeEventListener(
+"click",
+startWakeWord
+);
+
+},
+{ once:true }
+
+);
+
+/* DETECT SPEECH */
+
+wakeRecognition.onresult =
+function(event){
+
+const transcript =
+
+event.results[
+event.results.length - 1
+][0].transcript.toLowerCase();
+
+console.log(
+"Wake Word Heard:",
+transcript
+);
+
+/* WAKE WORDS */
+
+if(
+
+transcript.includes(
+"hey vaagdevi"
+)
+
+||
+
+transcript.includes(
+"hello vaagdevi"
+)
+
+){
+
+console.log(
+"Wake word detected!"
+);
+
+/* OPEN CHAT */
+
+document.getElementById(
+"chatbox"
+).style.display = "flex";
+
+/* START VOICE MODE */
+
+voiceMode = true;
+
+/* START MIC */
+
+recognition.start();
+
+micBtn.innerHTML = "🎙️";
+
+micBtn.classList.add(
+"listening"
+);
+}
+};
+
+/* AUTO RESTART */
+
+wakeRecognition.onend =
+function(){
+
+try{
+
+wakeRecognition.start();
+
+}catch(err){
+
+console.log(err);
+}
+};
+
+/* ERROR HANDLING */
+
+wakeRecognition.onerror =
+function(event){
+
+console.log(
+"Wake Word Error:",
+event.error
+);
+};
+
+}
+
+</script>
+
+</body>
+</html>
