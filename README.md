@@ -1,44 +1,36 @@
-# Vaagdevi College AI Assistant
+# College Chatbot Assistant
 
-An AI-powered college assistant chatbot developed using Django to help students access academic and campus-related information quickly and efficiently.
-
----
+An intelligent college website assistant chatbot built using Django, HTML, CSS, JavaScript, and JSON knowledge architecture.
 
 ## Features
+- Dynamic chatbot UI
+- Django backend API
+- Instant student support
+- Admissions assistance
+- Exam notifications
+- Holiday information
+- LOR guidance
+- Website integration ready
+- Recommendation system
+- Structured knowledge architecture
 
-- AI Chatbot Support
-- Smart Search System
-- Syllabus Access
-- Academic Calendar
-- Exam Notifications
-- Placement Information
-- Admission Guidance
-- Facilities Information
-- Event Updates
-- Voice Assistant Support
-- Chat History Storage
-- Admin Dashboard
-- Analytics-ready Backend
-
----
-
-## Tech Stack
-
+## Technologies Used
 - Python
 - Django
 - HTML
 - CSS
 - JavaScript
-- SQLite
-- OpenAI API
+- JSON
+- BeautifulSoup
+- Requests
 
----
+## Future Enhancements
+- AI integration
+- PDF preview support
+- Voice assistant
+- Live website scraping
+- Admin dashboard
+- Multi-language support
 
-## Project Structure
-
-```plaintext
-chatbot/
-core/
-templates/
-static/
-manage.py
+## Developer
+Aravind Reddy
